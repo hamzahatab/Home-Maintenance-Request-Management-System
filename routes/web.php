@@ -31,12 +31,8 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('users', UserController::class)->middleware('role:admin');
 });
 
-Route::middleware(['auth'])->group(function () {
-    Route::resource('users', UserController::class)->except(['show', 'destroy']);
-});
 
 Route::resource('requests', App\Http\Controllers\RequestController::class)->middleware('auth');
-Route::resource('requests', \App\Http\Controllers\RequestController::class);
 
 
 Route::get('tesr', function () {
