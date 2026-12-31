@@ -26,11 +26,13 @@ Route::post('/register', [UserApiController::class, 'register']);
 
 Route::middleware('auth:sanctum')->group(function () {
 
-    Route::get('/users', [UserApiController::class, 'index']);
-    Route::get('/users/{id}', [UserApiController::class, 'show']);
-    Route::post('/users', [UserApiController::class, 'store']);
-    Route::put('/users/{id}', [UserApiController::class, 'update']);
-    Route::delete('/users/{id}', [UserApiController::class, 'destroy']);
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/users', [UserApiController::class, 'index']);
+        Route::get('/users/{id}', [UserApiController::class, 'show']);
+        Route::post('/users', [UserApiController::class, 'store']);
+        Route::put('/users/{id}', [UserApiController::class, 'update']);
+        Route::delete('/users/{id}', [UserApiController::class, 'destroy']);
+    });
 
     Route::get('/requests', [RequestUpdateApiController::class, 'index']);
     Route::get('/requests/{id}', [RequestUpdateApiController::class, 'show']);
